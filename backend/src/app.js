@@ -2,13 +2,17 @@
 const express = require("express");
 const cors = require("cors");
 
-const app = express();
+const taskRoutes = require("./routes/taskRoutes");
+const errorHandler = require("./middleware/errorMiddleware");
+const AppError = require("./utils/AppError");
 
-// Middleware
+const app = express();
+const authRoutes = require("./routes/authRoutes");
+// Global middleware
 app.use(cors());
 app.use(express.json());
 
-// Health check route
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -16,5 +20,17 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-module.exports = app;
+// Task routes
+app.use("/api/tasks", taskRoutes);
 
+
+app.use("/api/auth", authRoutes);
+// Handle unknown routes (404)
+app.use((req, res, next) => {
+    next(new AppError(`Route not found: ${req.originalUrl}`, 404));
+});
+
+// Global error handler (must be last)
+app.use(errorHandler);
+
+module.exports = app;
