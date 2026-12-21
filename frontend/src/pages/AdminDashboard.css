@@ -1,0 +1,136 @@
+.admin-dashboard {
+    width: 100%;
+}
+
+.admin-page-heading {
+    margin-bottom: 30px;
+}
+
+.admin-page-heading h1 {
+    font-size: 27px;
+    margin: 0;
+    color: #111827;
+}
+
+.admin-page-heading p {
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.admin-section-title {
+    font-size: 18px;
+    margin: 28px 0 16px;
+    color: #334155;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #3b82f6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.admin-stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.admin-stat-card h2 {
+    font-size: 30px;
+    margin: 12px 0 0;
+    color: #111827;
+}
+
+.admin-stat-card.green {
+    border-left-color: #16a34a;
+}
+
+.admin-stat-card.red {
+    border-left-color: #dc2626;
+}
+
+.admin-stat-card.orange {
+    border-left-color: #ea580c;
+}
+
+.admin-stat-card.purple {
+    border-left-color: #9333ea;
+}
+
+.admin-completion-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 28px;
+}
+
+.completion-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.completion-heading h3 {
+    margin: 0;
+    color: #1e293b;
+}
+
+.completion-heading p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.completion-heading strong {
+    font-size: 25px;
+    color: #2563eb;
+}
+
+.completion-track {
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.completion-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.admin-error {
+    color: #dc2626;
+    background: #fee2e2;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+@media (max-width: 1000px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page-heading h1 {
+        font-size: 22px;
+    }
+}

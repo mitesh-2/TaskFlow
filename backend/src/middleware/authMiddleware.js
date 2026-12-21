@@ -25,11 +25,19 @@ const protect = asyncHandler(async (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     // 5. Find the user
-    const user = await User.findById(decoded.id);
+const user = await User.findById(decoded.id);
 
-    if (!user) {
-        throw new AppError("User no longer exists", 401);
-    }
+if (!user) {
+    throw new AppError("User no longer exists", 401);
+}
+
+// Block suspended accounts
+if (!user.isActive) {
+    throw new AppError(
+        "Your account has been suspended. Contact support.",
+        403
+    );
+}
 
     // 6. Attach user to request
     req.user = user;

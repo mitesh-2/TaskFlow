@@ -77,7 +77,9 @@ const loginUser = asyncHandler(async (req, res) => {
         data: {
             id: user._id,
             name: user.name,
-            email: user.email
+            email: user.email,
+            role: user.role,
+            isActive: user.isActive
         }
     });
 });

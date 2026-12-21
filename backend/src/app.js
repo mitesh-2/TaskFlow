@@ -5,7 +5,7 @@ const cors = require("cors");
 const taskRoutes = require("./routes/taskRoutes");
 const errorHandler = require("./middleware/errorMiddleware");
 const AppError = require("./utils/AppError");
-
+const adminRoutes = require("./routes/adminRoutes");
 const app = express();
 const authRoutes = require("./routes/authRoutes");
 // Global middleware
@@ -25,6 +25,8 @@ app.use("/api/tasks", taskRoutes);
 
 
 app.use("/api/auth", authRoutes);
+
+app.use("/api/admin", adminRoutes);
 // Handle unknown routes (404)
 app.use((req, res, next) => {
     next(new AppError(`Route not found: ${req.originalUrl}`, 404));
