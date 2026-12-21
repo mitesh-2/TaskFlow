@@ -22,6 +22,19 @@ const userSchema = new mongoose.Schema(
             required: [true, "Password is required"],
             minlength: 8,
             select: false
+        },
+
+        // User permissions
+        role: {
+            type: String,
+            enum: ["user", "admin"],
+            default: "user"
+        },
+
+        // Account status
+        isActive: {
+            type: Boolean,
+            default: true
         }
     },
     {
