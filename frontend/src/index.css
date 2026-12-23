@@ -618,3 +618,22 @@ input {
         transform: translateY(0);
     }
 }
+.forgot-password-link {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.forgot-password-link a {
+    color: #4f46e5;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-link a:hover {
+    color: #3730a3;
+    text-decoration: underline;
+}

@@ -1,5 +1,6 @@
 
 const express = require("express");
+
 const cors = require("cors");
 
 const taskRoutes = require("./routes/taskRoutes");
@@ -8,6 +9,9 @@ const AppError = require("./utils/AppError");
 const adminRoutes = require("./routes/adminRoutes");
 const app = express();
 const authRoutes = require("./routes/authRoutes");
+
+// Trust Render's reverse proxy
+app.set("trust proxy", 1);
 // Global middleware
 app.use(cors());
 app.use(express.json());

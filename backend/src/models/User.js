@@ -6,7 +6,8 @@ const userSchema = new mongoose.Schema(
         name: {
             type: String,
             required: [true, "Name is required"],
-            trim: true
+            trim: true,
+            maxlength: [50, "Name cannot exceed 50 characters"]
         },
 
         email: {
@@ -35,6 +36,21 @@ const userSchema = new mongoose.Schema(
         isActive: {
             type: Boolean,
             default: true
+        },
+        // Password reset fields
+        resetPasswordToken: {
+            type: String,
+            select: false
+        },
+
+        resetPasswordExpires: {
+            type: Date,
+            select: false
+        },
+
+        passwordChangedAt: {
+            type: Date,
+            select: false
         }
     },
     {

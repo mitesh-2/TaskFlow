@@ -10,39 +10,64 @@ const protect = asyncHandler(async (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     // 2. Check whether token exists
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        throw new AppError("Please login to access this resource", 401);
+    if (!authHeader) {
+        throw new AppError(
+            "Please login to access this resource",
+            401
+        );
     }
 
-    // 3. Extract token
-    const token = authHeader.split(" ")[1];
+    // 3. Extract and validate Bearer token
+    const [scheme, token] = authHeader.trim().split(/\s+/);
 
-    if (!token) {
-        throw new AppError("Invalid authorization format", 401);
+    if (scheme !== "Bearer" || !token) {
+        throw new AppError(
+            "Invalid authorization format",
+            401
+        );
     }
 
-    // 4. Verify JWT
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    // 5. Find the user
-const user = await User.findById(decoded.id);
-
-if (!user) {
-    throw new AppError("User no longer exists", 401);
-}
-
-// Block suspended accounts
-if (!user.isActive) {
-    throw new AppError(
-        "Your account has been suspended. Contact support.",
-        403
+    // 4. Verify JWT signature and expiration
+    const decoded = jwt.verify(
+        token,
+        process.env.JWT_SECRET
     );
-}
 
-    // 6. Attach user to request
+    // 5. Find user and include passwordChangedAt
+    const user = await User.findById(decoded.id)
+        .select("+passwordChangedAt");
+
+    if (!user) {
+        throw new AppError(
+            "User no longer exists",
+            401
+        );
+    }
+
+    // 6. Invalidate tokens issued before password change
+    if (
+        user.passwordChangedAt &&
+        decoded.iat <
+        Math.floor(user.passwordChangedAt.getTime() / 1000)
+    ) {
+        throw new AppError(
+            "Password changed. Please login again.",
+            401
+        );
+    }
+
+    // 7. Block suspended accounts
+    if (!user.isActive) {
+        throw new AppError(
+            "Your account has been suspended. Contact support.",
+            403
+        );
+    }
+
+    // 8. Attach user to request
     req.user = user;
 
-    // 7. Continue to controller
+    // 9. Continue to controller
     next();
 });
 

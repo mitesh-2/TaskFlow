@@ -78,7 +78,11 @@ function Login() {
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
-
+                    <div className="forgot-password-link">
+                        <Link to="/forgot-password">
+                            Forgot Password?
+                        </Link>
+                    </div>
                     <button type="submit" disabled={loading}>
                         {loading ? "Logging in..." : "Login"}
                     </button>

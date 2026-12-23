@@ -8,8 +8,9 @@ const connectDB = async () => {
         });
 
         console.log("MongoDB connected successfully");
+
     } catch (error) {
-        console.error("Connection error:", error.message);
+        console.error("MongoDB connection failed:", error.message);
 
         if (error.reason?.servers) {
             for (const [address, server] of error.reason.servers) {
@@ -19,7 +20,7 @@ const connectDB = async () => {
             }
         }
 
-        process.exit(1);
+        throw error;
     }
 };
 
